@@ -3,7 +3,6 @@
   "delivered": {
     "telegram": {
       "Pokemon GO Hub": [
-        "e8c0f969e1ba750a",
         "f6fd0a1f975b1225",
         "7dbde27de3a55c0a",
         "ffa87b58e5533e01",
@@ -102,7 +101,8 @@
         "05670bffd7eae39d",
         "1152cb351d1556a1",
         "edf3124b67f75e24",
-        "cf5509ae9629f6fb"
+        "cf5509ae9629f6fb",
+        "980bbb6d364a2363"
       ],
       "Serebii.net": [
         "715ff9fc1e763bfb",
@@ -222,7 +222,6 @@
         "6d715de3f1d9a676"
       ],
       "PokeBeach": [
-        "c02ef7de32e14455",
         "d3948ca03a182cb0",
         "8fbbaf20df079986",
         "1fa66118a7a7004f",
@@ -321,7 +320,8 @@
         "042ec08d2732631b",
         "dd8c1c27e745449e",
         "b892aeb9b986d6a7",
-        "8e54819b3b0eb0b0"
+        "8e54819b3b0eb0b0",
+        "fa778c8c794d5112"
       ],
       "玩具人": [
         "14c5a00a72c73ec6",
@@ -630,7 +630,6 @@
         "9706577689fc104d"
       ],
       "twitter_pokecamatomeru": [
-        "dbb1aeecd5849539",
         "88a9ded2d6ebc38a",
         "27b73c86d0c5c0b4",
         "060332eac95eed6c",
@@ -729,12 +728,10 @@
         "ed67e0d120f54100",
         "47838a139eab8ad9",
         "6492acd186f85cfd",
-        "dcc3f18229da141d"
+        "dcc3f18229da141d",
+        "d744f721c9ab6a36"
       ],
       "twitter_UniteVids": [
-        "9814ff9bd69933dd",
-        "48f98da5d52f9529",
-        "475fd216408a88cb",
         "445d44aefb53c536",
         "21551e8cf5b7cf21",
         "6b45a8c325b0059e",
@@ -831,7 +828,10 @@
         "ca756f6560d1718f",
         "1f6dd8ebd009971c",
         "ffe1bb26ac308d68",
-        "3165746eb85b07cc"
+        "3165746eb85b07cc",
+        "7aea8468489213d9",
+        "e45b53590c817370",
+        "e59cd48ca7313088"
       ],
       "twitter_pokerapidinfo": [
         "f43fe72871047588",
@@ -1106,7 +1106,6 @@
     },
     "notion": {
       "Pokemon GO Hub": [
-        "e8c0f969e1ba750a",
         "f6fd0a1f975b1225",
         "7dbde27de3a55c0a",
         "ffa87b58e5533e01",
@@ -1205,7 +1204,8 @@
         "05670bffd7eae39d",
         "1152cb351d1556a1",
         "edf3124b67f75e24",
-        "cf5509ae9629f6fb"
+        "cf5509ae9629f6fb",
+        "980bbb6d364a2363"
       ],
       "Serebii.net": [
         "715ff9fc1e763bfb",
@@ -1325,7 +1325,6 @@
         "6d715de3f1d9a676"
       ],
       "PokeBeach": [
-        "c02ef7de32e14455",
         "d3948ca03a182cb0",
         "8fbbaf20df079986",
         "1fa66118a7a7004f",
@@ -1424,7 +1423,8 @@
         "042ec08d2732631b",
         "dd8c1c27e745449e",
         "b892aeb9b986d6a7",
-        "8e54819b3b0eb0b0"
+        "8e54819b3b0eb0b0",
+        "fa778c8c794d5112"
       ],
       "玩具人": [
         "14c5a00a72c73ec6",
@@ -1733,7 +1733,6 @@
         "9706577689fc104d"
       ],
       "twitter_pokecamatomeru": [
-        "dbb1aeecd5849539",
         "88a9ded2d6ebc38a",
         "27b73c86d0c5c0b4",
         "060332eac95eed6c",
@@ -1832,7 +1831,8 @@
         "ed67e0d120f54100",
         "47838a139eab8ad9",
         "6492acd186f85cfd",
-        "dcc3f18229da141d"
+        "dcc3f18229da141d",
+        "d744f721c9ab6a36"
       ],
       "twitter_UniteVids": [
         "7f8ea78da620a825",
