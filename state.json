@@ -630,8 +630,6 @@
         "275fb0e2df1c5c67"
       ],
       "twitter_pokecamatomeru": [
-        "7b7f8acb527ac481",
-        "5f404d7af5ac5876",
         "3681574456e1e0f5",
         "ee941dce57629469",
         "fa9331fb529be5e5",
@@ -729,12 +727,11 @@
         "d22d9fb6049a683d",
         "1edce23da80e464e",
         "4ca843a11eb1e3d3",
-        "81f2ec34808b6036"
+        "81f2ec34808b6036",
+        "26f924e2af47aeb8",
+        "6ba8981b599b4e66"
       ],
       "twitter_UniteVids": [
-        "cbafe3a4c9d1577e",
-        "2b3d21840bbbf731",
-        "a9b74eadc4395922",
         "1ace8f29365642fa",
         "a1bec61a6470b9d5",
         "dab6ba9ee6e5468e",
@@ -831,7 +828,10 @@
         "f5f84f2568ba9b63",
         "b4ca267e67bbc3d0",
         "27fc65ab2749c9c6",
-        "b10549311a1588fb"
+        "b10549311a1588fb",
+        "2aedfae0ccaea038",
+        "f79d645449fe2d25",
+        "6a124e9323e8db90"
       ],
       "twitter_pokerapidinfo": [
         "665ab3026a174bd2",
@@ -1009,7 +1009,6 @@
         "42da498003ff2faf"
       ],
       "twitter_pokemongoappko": [
-        "5c9fac38acebc6cd",
         "36d018ff4ea8ac13",
         "14ced429f6eb195f",
         "ac94881ede8d6069",
@@ -1108,7 +1107,8 @@
         "5c4b8332e15077af",
         "3cfb6c45c5888dc2",
         "7a7791ef8be3c1b0",
-        "0298bec37de05a28"
+        "0298bec37de05a28",
+        "6e274e5b4e479082"
       ]
     },
     "notion": {
@@ -1740,8 +1740,6 @@
         "275fb0e2df1c5c67"
       ],
       "twitter_pokecamatomeru": [
-        "7b7f8acb527ac481",
-        "5f404d7af5ac5876",
         "3681574456e1e0f5",
         "ee941dce57629469",
         "fa9331fb529be5e5",
@@ -1839,7 +1837,9 @@
         "d22d9fb6049a683d",
         "1edce23da80e464e",
         "4ca843a11eb1e3d3",
-        "81f2ec34808b6036"
+        "81f2ec34808b6036",
+        "26f924e2af47aeb8",
+        "6ba8981b599b4e66"
       ],
       "twitter_UniteVids": [
         "7f8ea78da620a825",
@@ -2119,7 +2119,6 @@
         "42da498003ff2faf"
       ],
       "twitter_pokemongoappko": [
-        "14ced429f6eb195f",
         "ac94881ede8d6069",
         "70efa70ac5cbcd34",
         "7797ea90f8aabbc0",
@@ -2218,7 +2217,8 @@
         "5c4b8332e15077af",
         "3cfb6c45c5888dc2",
         "7a7791ef8be3c1b0",
-        "0298bec37de05a28"
+        "0298bec37de05a28",
+        "6e274e5b4e479082"
       ]
     }
   },
