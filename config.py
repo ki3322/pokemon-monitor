@@ -14,11 +14,13 @@ QUIET_HOURS_END = 8
 # 必須用 or 而不是 os.environ.get 的預設值：GitHub Actions 在
 # ${{ vars.RSSHUB_INSTANCE }} 未定義時仍會把環境變數設成「空字串」，
 # 空字串不是 None，預設值永遠不會生效，網址就變成 /twitter/user/xxx 而無 scheme。
-# 預設是 monitor.yml 裡隨 job 啟動的 RSSHub 容器。
-DEFAULT_RSSHUB_INSTANCE = "http://localhost:1200"
+# 預設是本機 Mac 上的 RSSHub，經 Cloudflare Tunnel 對外（X 會擋 GitHub Actions 的 IP）。
+DEFAULT_RSSHUB_INSTANCE = "https://rsshub.pokemonhubs.com"
 RSSHUB_INSTANCE = (
     os.environ.get("RSSHUB_INSTANCE", "").strip() or DEFAULT_RSSHUB_INSTANCE
 ).rstrip("/")
+# 自架 RSSHub 的 ACCESS_KEY（選填）。用來產生每個路由的 code 參數，金鑰本身不會出現在網址裡。
+RSSHUB_ACCESS_KEY = os.environ.get("RSSHUB_ACCESS_KEY", "").strip()
 
 # Notion 設定 (選填；未設定時自動略過 Notion 同步)
 NOTION_TOKEN = os.environ.get("NOTION_TOKEN", "")

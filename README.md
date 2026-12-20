@@ -42,14 +42,45 @@
    - `TELEGRAM_BOT_TOKEN`: 你的 Bot Token
    - `TELEGRAM_CHAT_ID`: 你的 Chat ID
 
-Twitter 監控用的 RSSHub 會在每輪 workflow 裡以容器啟動，不需要另外部署。它要登入 X 才抓得到推文，
-請再新增 secret：
+Twitter 監控用的 RSSHub 跑在本機 Mac 上（見 [Twitter 監控（本機 RSSHub）](#twitter-監控本機-rsshub)），
+需要 secret `RSSHUB_ACCESS_KEY`，由該節的設定腳本自動寫入。
 
-- `TWITTER_AUTH_TOKEN`: 登入 x.com 後，瀏覽器 Cookie 裡 `auth_token` 的值（多個帳號用逗號分隔）
+（選填）在同一頁的 **Variables** 分頁可設定 `RSSHUB_INSTANCE`，改用其他 RSSHub 實例。
 
-沒設定或 Cookie 過期時，Twitter 來源會抓取失敗並發出 Telegram 警告，其他來源不受影響。
+### Twitter 監控（本機 RSSHub）
 
-（選填）在同一頁的 **Variables** 分頁可設定 `RSSHUB_INSTANCE`，改用外部的 RSSHub 實例。
+X 會擋 GitHub Actions 機器的 IP（一律 403），所以 RSSHub 跑在家裡的 Mac 上，
+再經 Cloudflare Tunnel 以 `https://rsshub.pokemonhubs.com` 對外，GitHub Actions 從這裡抓推文。
+**Mac 睡眠或關機時 Twitter 來源會抓不到**，達門檻時會發 Telegram 警告，其他來源不受影響。
+
+組成：
+
+| 元件 | 位置 |
+| --- | --- |
+| RSSHub 原始碼與建置 | `~/rsshub`（Node 版本見 `scripts/rsshub_launchd.sh` 的 `NODE_BIN`） |
+| RSSHub 常駐服務 | `scripts/com.pokemon-monitor.rsshub.plist` → `scripts/rsshub_launchd.sh` |
+| Tunnel 常駐服務 | `scripts/com.pokemon-monitor.tunnel.plist`，設定在 `~/.cloudflared/config.yml` |
+| 存取金鑰 | Keychain `pokemon-monitor-rsshub-access-key` ＝ GitHub secret `RSSHUB_ACCESS_KEY` |
+| X 的 auth_token Cookie（選填） | Keychain `pokemon-monitor-twitter-auth-token` |
+
+RSSHub 只綁 127.0.0.1，且一定要帶存取金鑰：監控程式送的是 RSSHub 的 `code=md5(路徑+金鑰)`，
+網址被記進日誌也不會洩漏金鑰本身。
+
+重新設定憑證（會換一把新的存取金鑰，兩邊一起換）：
+
+```bash
+scripts/setup_rsshub_keys.sh
+launchctl kickstart -k gui/$(id -u)/com.pokemon-monitor.rsshub
+```
+
+更新 RSSHub（X 改版導致抓不到時）：
+
+```bash
+cd ~/rsshub && git pull && pnpm install && pnpm build
+launchctl kickstart -k gui/$(id -u)/com.pokemon-monitor.rsshub
+```
+
+日誌在 `drafts/rsshub.log` 與 `drafts/tunnel-launchd.err.log`。
 
 （選填）標題翻譯用 MyMemory（Google 會擋 GitHub Actions 的機器，只當備援）。匿名每日只有 5,000 字，新增 secret `MYMEMORY_EMAIL`（任一個你收得到信的 email）可提高到 50,000 字。
 
@@ -333,6 +364,8 @@ pokemon-monitor/
 │   ├── watch_articles.sh          # 勾選後自動撰稿的輪詢腳本
 │   ├── watch_once_launchd.sh      # 撰稿排程的 launchd 進入點
 │   ├── cleanup_once_launchd.sh    # 清理排程的 launchd 進入點
+│   ├── rsshub_launchd.sh          # 本機 RSSHub 的 launchd 進入點
+│   ├── setup_rsshub_keys.sh       # 設定 RSSHub 存取金鑰與 X Cookie
 │   └── *.plist                    # LaunchAgent 範本
 ├── .claude/skills/write-articles/ # Claude Code 撰稿流程
 ├── tests/                         # 測試與 HTML fixtures

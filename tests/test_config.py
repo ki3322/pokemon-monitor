@@ -38,9 +38,9 @@ class TestRsshubInstance:
         reloaded = _reload(monkeypatch, "   ")
         assert reloaded.RSSHUB_INSTANCE == config.DEFAULT_RSSHUB_INSTANCE
 
-    def test_default_is_the_workflow_container(self):
-        """預設指向 monitor.yml 裡隨 job 啟動的 RSSHub 容器。"""
-        assert config.DEFAULT_RSSHUB_INSTANCE == "http://localhost:1200"
+    def test_default_is_the_tunnelled_mac_instance(self):
+        """預設指向本機 Mac 上、經 Cloudflare Tunnel 對外的 RSSHub。"""
+        assert config.DEFAULT_RSSHUB_INSTANCE == "https://rsshub.pokemonhubs.com"
 
     def teardown_method(self):
         # 還原成測試程序原本的環境，避免影響其他測試模組

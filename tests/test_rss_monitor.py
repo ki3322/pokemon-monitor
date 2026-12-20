@@ -1,3 +1,4 @@
+import hashlib
 import calendar
 from datetime import datetime, timedelta, timezone
 
@@ -154,6 +155,34 @@ class TestGetTwitterItems:
     def test_fetch_failure_reports_unsuccessful(self, monkeypatch):
         monkeypatch.setattr(rss_monitor, "fetch_feed", lambda url: None)
         assert get_twitter_items("someone") == ([], False)
+
+    def test_url_without_access_key(self, monkeypatch):
+        monkeypatch.setattr(rss_monitor, "RSSHUB_INSTANCE", "https://rss.example")
+        monkeypatch.setattr(rss_monitor, "RSSHUB_ACCESS_KEY", "")
+
+        assert rss_monitor.twitter_feed_url("someone") == "https://rss.example/twitter/user/someone"
+
+    def test_url_signs_route_with_access_key(self, monkeypatch):
+        """用 RSSHub 的 code=md5(路徑+金鑰)：網址被記進日誌也只洩漏單一路由，不洩漏金鑰本身。"""
+        monkeypatch.setattr(rss_monitor, "RSSHUB_INSTANCE", "https://rss.example")
+        monkeypatch.setattr(rss_monitor, "RSSHUB_ACCESS_KEY", "secret-key")
+        expected_code = hashlib.md5(b"/twitter/user/someone" + b"secret-key").hexdigest()
+
+        url = rss_monitor.twitter_feed_url("someone")
+
+        assert url == f"https://rss.example/twitter/user/someone?code={expected_code}"
+        assert "secret-key" not in url
+
+    def test_fetches_the_signed_url(self, monkeypatch):
+        monkeypatch.setattr(rss_monitor, "RSSHUB_ACCESS_KEY", "secret-key")
+        requested = []
+        monkeypatch.setattr(
+            rss_monitor, "fetch_feed", lambda url: requested.append(url) or FakeFeed([])
+        )
+
+        get_twitter_items("someone")
+
+        assert requested == [rss_monitor.twitter_feed_url("someone")]
 
     def test_long_titles_truncated(self, monkeypatch):
         monkeypatch.setattr(

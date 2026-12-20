@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  在本機常駐跑 RSSHub，讓 GitHub Actions 經由 Cloudflare Tunnel 抓 Twitter/X。
+
+  安裝方式見 README「Twitter 監控（本機 RSSHub）」。這份是範本，
+  安裝時複製到 ~/Library/LaunchAgents/ 再 launchctl load。
+
+  憑證由 rsshub_launchd.sh 從 Keychain 取出，這裡不放秘密。
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.pokemon-monitor.rsshub</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/KIP/Projects/pokemon-monitor/scripts/rsshub_launchd.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/KIP/Projects/pokemon-monitor</string>
+
+    <!-- 常駐服務：登入就啟動，掛掉自動重啟（ThrottleInterval 避免設定錯誤時狂重啟） -->
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+
+    <key>StandardOutPath</key>
+    <string>/Users/KIP/Projects/pokemon-monitor/drafts/rsshub-launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/KIP/Projects/pokemon-monitor/drafts/rsshub-launchd.err.log</string>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+</dict>
+</plist>

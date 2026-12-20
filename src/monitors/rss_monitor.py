@@ -1,11 +1,12 @@
 """RSS 與 Twitter（透過 RSSHub）監控。"""
 import calendar
+import hashlib
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Tuple
 
 import feedparser
 
-from config import RSSHUB_INSTANCE
+from config import RSSHUB_ACCESS_KEY, RSSHUB_INSTANCE
 from src.http_client import fetch
 from src.models import FeedItem, generate_item_id, truncate_title
 
@@ -93,13 +94,22 @@ def get_rss_items(source: Dict) -> Tuple[List[FeedItem], bool]:
     return items, True
 
 
+def twitter_feed_url(username: str) -> str:
+    """RSSHub 的推文 feed 網址；有設定 ACCESS_KEY 時附上該路由專用的 code。"""
+    path = f"/twitter/user/{username}"
+    if not RSSHUB_ACCESS_KEY:
+        return f"{RSSHUB_INSTANCE}{path}"
+    code = hashlib.md5((path + RSSHUB_ACCESS_KEY).encode("utf-8")).hexdigest()
+    return f"{RSSHUB_INSTANCE}{path}?code={code}"
+
+
 def get_twitter_items(username: str) -> Tuple[List[FeedItem], bool]:
     """透過 RSSHub 取得 Twitter/X 帳號的推文。
 
     Returns:
         (items, success) - success 表示是否成功連接並解析。
     """
-    feed = fetch_feed(f"{RSSHUB_INSTANCE}/twitter/user/{username}")
+    feed = fetch_feed(twitter_feed_url(username))
     if feed is None:
         return [], False
 
