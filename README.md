@@ -422,6 +422,10 @@ launchctl load ~/Library/LaunchAgents/com.pokemon-monitor.cleanup.plist
 `scripts/cleanup_once_launchd.sh` 的 `STALE_DAYS`，時間改 plist 的
 `StartCalendarInterval`，改完 `launchctl unload` 再 `load` 一次。
 
+開機或喚醒後網路常常還沒好，所以**連不上 Notion 時會自動重試**：預設最多試 3 次、
+每次間隔 120 秒，可用環境變數 `CLEANUP_ATTEMPTS`、`RETRY_WAIT_SECONDS` 調整。
+只有連線類失敗（`notion-cleanup` 結束碼 75）會重試，其他錯誤直接結束。
+
 刻意不設 `RunAtLoad`：清理是破壞性的，不該因為登入或重載排程就立刻跑一次。
 排程也不碰「略過」的項目 —— 那是人工判斷的結果，何時清由你決定。
 

@@ -40,6 +40,10 @@ from src.notion.writer import NotionWriter
 
 DEFAULT_DASHBOARD = os.path.join(DRAFTS_DIR, "dashboard.html")
 
+# 連不上 Notion（DNS、連線、逾時）時的結束碼，取自 sysexits.h 的 EX_TEMPFAIL。
+# cleanup_once_launchd.sh 只對這個碼重試；其他失敗重試也沒用。
+EXIT_NETWORK_ERROR = 75
+
 
 def _stale_days(value: str) -> int:
     """--stale 的天數。0 或負數會讓截止時間落在現在或未來，等於清空整個資料庫。"""
@@ -312,7 +316,7 @@ def command_notion_cleanup(args: argparse.Namespace) -> int:
     )
     if targets is None:
         print("[Error] Notion 查詢失敗，未清理任何項目，請稍後再試")
-        return 1
+        return _cleanup_failure_code(client)
 
     if not targets:
         print("沒有要清理的項目。")
@@ -329,7 +333,15 @@ def command_notion_cleanup(args: argparse.Namespace) -> int:
     print(f"\n已移到垃圾桶 {archived} 筆" + (f"，{failed} 筆失敗" if failed else "。"))
     if archived:
         print("誤刪的話，到 Notion 的垃圾桶（左下角「更多」→ Trash）30 天內都能還原。")
-    return 1 if failed else 0
+    return _cleanup_failure_code(client) if failed else 0
+
+
+def _cleanup_failure_code(client: NotionClient) -> int:
+    """清理失敗時的結束碼：網路問題回 EXIT_NETWORK_ERROR，讓排程知道可以重試。
+
+    清到一半斷網也算：重跑會重新查詢，已移到垃圾桶的不會再被查到。
+    """
+    return EXIT_NETWORK_ERROR if client.had_network_error else 1
 
 
 def build_parser() -> argparse.ArgumentParser:

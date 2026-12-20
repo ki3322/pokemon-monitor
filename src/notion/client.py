@@ -18,6 +18,9 @@ class NotionClient:
     def __init__(self, token: Optional[str] = None, database_id: Optional[str] = None):
         self.token = token or NOTION_TOKEN
         self.database_id = database_id or NOTION_DATABASE_ID
+        # 這個 client 用過的請求裡，有沒有因為連不上或逾時而失敗過。
+        # 排程靠它分辨「網路還沒好，等一下再試」與其他重試也沒用的錯誤。
+        self.had_network_error = False
 
     def is_configured(self) -> bool:
         return bool(self.token and self.database_id)
@@ -45,6 +48,8 @@ class NotionClient:
             response.raise_for_status()
             return response.json()
         except requests.RequestException as error:
+            if isinstance(error, (requests.ConnectionError, requests.Timeout)):
+                self.had_network_error = True
             detail = ""
             failed = getattr(error, "response", None)
             if failed is not None:

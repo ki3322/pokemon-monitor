@@ -80,6 +80,42 @@ class TestErrorHandling:
         assert client.retrieve_page("p") is None
         assert "[Error]" in capsys.readouterr().out
 
+    def test_starts_without_network_error(self, client):
+        assert client.had_network_error is False
+
+    @pytest.mark.parametrize(
+        "error",
+        [
+            requests.ConnectionError("dns"),
+            requests.ConnectTimeout("connect"),
+            requests.ReadTimeout("read"),
+        ],
+    )
+    def test_connection_failures_mark_network_error(self, client, monkeypatch, error):
+        """連不上、逾時屬於暫時性失敗，排程要能分辨出來並稍後重試。"""
+        patch_request(monkeypatch, [error])
+
+        client.retrieve_page("p")
+
+        assert client.had_network_error is True
+
+    def test_http_error_is_not_a_network_error(self, client, monkeypatch):
+        """Notion 有回應（就算是 4xx/5xx）代表網路是通的，重試也不會比較好。"""
+        patch_request(monkeypatch, [FakeResponse(status_code=500)])
+
+        client.retrieve_page("p")
+
+        assert client.had_network_error is False
+
+    def test_network_error_flag_sticks_after_later_success(self, client, monkeypatch):
+        """一輪中途斷過網，就該讓排程知道這輪不完整。"""
+        patch_request(monkeypatch, [requests.ConnectionError("down"), FakeResponse(payload={"id": "p"})])
+
+        client.retrieve_page("p")
+        client.retrieve_page("p")
+
+        assert client.had_network_error is True
+
     def test_append_blocks_reports_false_on_failure(self, client, monkeypatch):
         patch_request(monkeypatch, [FakeResponse(status_code=500)])
         assert client.append_blocks("p", [{"x": 1}]) is False

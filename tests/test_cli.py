@@ -256,9 +256,11 @@ class TestPublishCommand:
 class FakeCleanupClient:
     """假的 NotionClient，記錄封存過哪些頁面。"""
 
-    def __init__(self, pages=None, query_fails=False):
+    def __init__(self, pages=None, query_fails=False, archive_fails=False, network_down=False):
         self.pages = pages if pages is not None else []
         self.query_fails = query_fails
+        self.archive_fails = archive_fails
+        self.had_network_error = network_down
         self.archived = []
 
     def is_configured(self):
@@ -268,6 +270,8 @@ class FakeCleanupClient:
         return None if self.query_fails else self.pages
 
     def archive_page(self, page_id):
+        if self.archive_fails:
+            return False
         self.archived.append(page_id)
         return True
 
@@ -321,6 +325,26 @@ class TestNotionCleanupCommand:
 
         assert cli.main(["notion-cleanup", "--excluded"]) == 1
         assert "[Error]" in capsys.readouterr().out
+
+    def test_query_failure_from_network_exits_tempfail(self, monkeypatch, capsys):
+        """連不上 Notion 用專用結束碼，排程才能只對這種失敗重試。"""
+        self._patch(monkeypatch, FakeCleanupClient(query_fails=True, network_down=True))
+
+        assert cli.main(["notion-cleanup", "--excluded"]) == cli.EXIT_NETWORK_ERROR
+        assert cli.EXIT_NETWORK_ERROR == 75
+
+    def test_archive_failure_exits_nonzero(self, monkeypatch, capsys):
+        client = FakeCleanupClient([_cleanup_page()], archive_fails=True)
+        self._patch(monkeypatch, client)
+
+        assert cli.main(["notion-cleanup", "--excluded", "--yes"]) == 1
+
+    def test_archive_failure_from_network_exits_tempfail(self, monkeypatch, capsys):
+        """清到一半斷網：重跑是安全的（已封存的不會再被查到），所以也標成可重試。"""
+        client = FakeCleanupClient([_cleanup_page()], archive_fails=True, network_down=True)
+        self._patch(monkeypatch, client)
+
+        assert cli.main(["notion-cleanup", "--excluded", "--yes"]) == cli.EXIT_NETWORK_ERROR
 
     def test_defaults_to_skipped_status(self, monkeypatch, capsys):
         """不給條件時清「略過」，與 README 的說明一致。"""
