@@ -95,6 +95,17 @@ cd ~/rsshub-worker && pnpm install && pnpm worker-build && node_modules/.bin/wra
 
 #### Mac（備援）
 
+> **目前停用。** 兩個常駐服務已停止，plist 移到 `~/Library/LaunchAgents-disabled/`；
+> GitHub repo 變數 `RSSHUB_FALLBACK_INSTANCE` 設成 Worker 的網址，所以監控只試 Worker 一次。
+> 要恢復時：
+>
+> ```bash
+> mv ~/Library/LaunchAgents-disabled/com.pokemon-monitor.{rsshub,tunnel}.plist ~/Library/LaunchAgents/
+> launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.pokemon-monitor.rsshub.plist
+> launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.pokemon-monitor.tunnel.plist
+> gh variable delete RSSHUB_FALLBACK_INSTANCE
+> ```
+
 （選填）插電時不讓 Mac 自動睡眠，可讓備援更常在線（闔上蓋子仍會睡）：
 
 ```bash
