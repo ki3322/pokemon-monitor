@@ -52,6 +52,14 @@ Twitter 監控用的 RSSHub 跑在本機 Mac 上（見 [Twitter 監控（本機 
 X 會擋 GitHub Actions 機器的 IP（一律 403），所以 RSSHub 跑在家裡的 Mac 上，
 再經 Cloudflare Tunnel 以 `https://rsshub.pokemonhubs.com` 對外，GitHub Actions 從這裡抓推文。
 **Mac 睡眠或關機時 Twitter 來源會抓不到**，達門檻時會發 Telegram 警告，其他來源不受影響。
+醒來後會補抓最近 48 小時內的推文（每個帳號最多 20 則，見 `src/monitors/rss_monitor.py`
+的 `TWITTER_MAX_AGE_HOURS`、`TWITTER_MAX_ENTRIES`），所以離線不超過 48 小時只是晚到、不會漏掉。
+
+（選填）插電時不讓 Mac 自動睡眠，可減少中斷（闔上蓋子仍會睡）：
+
+```bash
+sudo pmset -c sleep 0
+```
 
 組成：
 

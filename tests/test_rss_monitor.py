@@ -143,6 +143,20 @@ class TestGetTwitterItems:
         """30 分鐘的 cron 常被延遲，1 小時視窗會漏推文。"""
         assert rss_monitor.TWITTER_MAX_AGE_HOURS >= 6
 
+    def test_window_covers_mac_being_asleep_overnight(self):
+        """RSSHub 跑在 Mac 上：睡眠／關機期間的推文要在醒來後補抓回來。"""
+        assert rss_monitor.TWITTER_MAX_AGE_HOURS >= 48
+
+    def test_takes_more_entries_than_websites(self, monkeypatch):
+        """Mac 離線一段時間後，單一帳號累積的推文可能超過網站來源的 10 筆上限。"""
+        entries = [entry(link=f"https://x.com/s/{n}") for n in range(25)]
+        monkeypatch.setattr(rss_monitor, "fetch_feed", lambda url: FakeFeed(entries))
+
+        items, _ = get_twitter_items("someone")
+
+        assert len(items) == rss_monitor.TWITTER_MAX_ENTRIES
+        assert rss_monitor.TWITTER_MAX_ENTRIES >= 20
+
     def test_items_are_tagged_as_twitter(self, monkeypatch):
         monkeypatch.setattr(rss_monitor, "fetch_feed", lambda url: FakeFeed([entry()]))
 
