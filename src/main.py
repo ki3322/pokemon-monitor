@@ -251,8 +251,8 @@ def alert_twitter_failures(run: MonitorRun, failures: List[str]) -> None:
         TWITTER_ALERT_KEY,
         "⚠️ <b>Twitter 監控警告</b>\n\n"
         f"有 {len(failures)}/{len(TWITTER_ACCOUNTS)} 個帳號無法取得資料。\n"
-        "可能是 Mac 上的 RSSHub 或 Cloudflare Tunnel 沒在跑（Mac 睡眠／關機），"
-        "或 X Cookie 已過期（Keychain 的 pokemon-monitor-twitter-auth-token）。",
+        "Cloudflare Workers 與 Mac 上的 RSSHub 都抓不到：可能是 X 改版或開始擋 Workers，"
+        "同時 Mac 睡眠／關機或 X Cookie 已過期（Keychain 的 pokemon-monitor-twitter-auth-token）。",
         failures,
         len(TWITTER_ACCOUNTS),
     )

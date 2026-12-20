@@ -38,10 +38,51 @@ class TestRsshubInstance:
         reloaded = _reload(monkeypatch, "   ")
         assert reloaded.RSSHUB_INSTANCE == config.DEFAULT_RSSHUB_INSTANCE
 
-    def test_default_is_the_tunnelled_mac_instance(self):
-        """預設指向本機 Mac 上、經 Cloudflare Tunnel 對外的 RSSHub。"""
-        assert config.DEFAULT_RSSHUB_INSTANCE == "https://rsshub.pokemonhubs.com"
+    def test_default_is_the_cloudflare_worker(self):
+        """預設走 Cloudflare Workers 上的精簡版 RSSHub：X 不擋 Workers 的 IP，且不受 Mac 睡眠影響。"""
+        assert config.DEFAULT_RSSHUB_INSTANCE == "https://rsshub-twitter.liukit2006.workers.dev"
 
     def teardown_method(self):
         # 還原成測試程序原本的環境，避免影響其他測試模組
+        importlib.reload(config)
+
+
+def _reload_fallback(monkeypatch, primary, fallback):
+    for name, value in (("RSSHUB_INSTANCE", primary), ("RSSHUB_FALLBACK_INSTANCE", fallback)):
+        if value is None:
+            monkeypatch.delenv(name, raising=False)
+        else:
+            monkeypatch.setenv(name, value)
+    return importlib.reload(config)
+
+
+class TestRsshubFallbackInstance:
+    def test_default_fallback_is_the_tunnelled_mac_instance(self):
+        """備援是本機 Mac 上、經 Cloudflare Tunnel 對外的 RSSHub。"""
+        assert config.DEFAULT_RSSHUB_FALLBACK_INSTANCE == "https://rsshub.pokemonhubs.com"
+
+    def test_instances_try_primary_then_fallback(self, monkeypatch):
+        reloaded = _reload_fallback(monkeypatch, None, None)
+        assert reloaded.RSSHUB_INSTANCES == (
+            config.DEFAULT_RSSHUB_INSTANCE,
+            config.DEFAULT_RSSHUB_FALLBACK_INSTANCE,
+        )
+
+    def test_empty_fallback_env_var_uses_default(self, monkeypatch):
+        """同 RSSHUB_INSTANCE：未定義的 vars.X 在 Actions 裡是空字串。"""
+        reloaded = _reload_fallback(monkeypatch, None, "  ")
+        assert reloaded.RSSHUB_INSTANCES[1] == config.DEFAULT_RSSHUB_FALLBACK_INSTANCE
+
+    def test_explicit_fallback_wins_and_trailing_slash_stripped(self, monkeypatch):
+        reloaded = _reload_fallback(monkeypatch, "https://a.example", "https://b.example/")
+        assert reloaded.RSSHUB_INSTANCES == ("https://a.example", "https://b.example")
+
+    def test_same_primary_and_fallback_tried_once(self, monkeypatch):
+        """兩者相同時不要對同一台重抓一次，失敗時白白多等一輪重試。"""
+        reloaded = _reload_fallback(
+            monkeypatch, "https://same.example", "https://same.example/"
+        )
+        assert reloaded.RSSHUB_INSTANCES == ("https://same.example",)
+
+    def teardown_method(self):
         importlib.reload(config)

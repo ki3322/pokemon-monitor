@@ -14,11 +14,23 @@ QUIET_HOURS_END = 8
 # 必須用 or 而不是 os.environ.get 的預設值：GitHub Actions 在
 # ${{ vars.RSSHUB_INSTANCE }} 未定義時仍會把環境變數設成「空字串」，
 # 空字串不是 None，預設值永遠不會生效，網址就變成 /twitter/user/xxx 而無 scheme。
-# 預設是本機 Mac 上的 RSSHub，經 Cloudflare Tunnel 對外（X 會擋 GitHub Actions 的 IP）。
-DEFAULT_RSSHUB_INSTANCE = "https://rsshub.pokemonhubs.com"
-RSSHUB_INSTANCE = (
-    os.environ.get("RSSHUB_INSTANCE", "").strip() or DEFAULT_RSSHUB_INSTANCE
-).rstrip("/")
+# 主要：Cloudflare Workers 上只含 Twitter 路由的精簡版 RSSHub（X 會擋 GitHub Actions
+#       的 IP，但不擋 Workers；也不受 Mac 睡眠／關機影響）。
+# 備援：本機 Mac 上的 RSSHub，經 Cloudflare Tunnel 對外。主要實例失敗時才會用到。
+DEFAULT_RSSHUB_INSTANCE = "https://rsshub-twitter.liukit2006.workers.dev"
+DEFAULT_RSSHUB_FALLBACK_INSTANCE = "https://rsshub.pokemonhubs.com"
+
+
+def _instance_from_env(name: str, default: str) -> str:
+    return (os.environ.get(name, "").strip() or default).rstrip("/")
+
+
+RSSHUB_INSTANCE = _instance_from_env("RSSHUB_INSTANCE", DEFAULT_RSSHUB_INSTANCE)
+RSSHUB_FALLBACK_INSTANCE = _instance_from_env(
+    "RSSHUB_FALLBACK_INSTANCE", DEFAULT_RSSHUB_FALLBACK_INSTANCE
+)
+# 依序嘗試的實例；兩者相同時只留一個，失敗時才不會對同一台多等一輪重試。
+RSSHUB_INSTANCES = tuple(dict.fromkeys((RSSHUB_INSTANCE, RSSHUB_FALLBACK_INSTANCE)))
 # 自架 RSSHub 的 ACCESS_KEY（選填）。用來產生每個路由的 code 參數，金鑰本身不會出現在網址裡。
 RSSHUB_ACCESS_KEY = os.environ.get("RSSHUB_ACCESS_KEY", "").strip()
 

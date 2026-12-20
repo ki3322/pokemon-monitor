@@ -171,24 +171,25 @@ class TestGetTwitterItems:
         assert get_twitter_items("someone") == ([], False)
 
     def test_url_without_access_key(self, monkeypatch):
-        monkeypatch.setattr(rss_monitor, "RSSHUB_INSTANCE", "https://rss.example")
         monkeypatch.setattr(rss_monitor, "RSSHUB_ACCESS_KEY", "")
 
-        assert rss_monitor.twitter_feed_url("someone") == "https://rss.example/twitter/user/someone"
+        url = rss_monitor.twitter_feed_url("someone", "https://rss.example")
+
+        assert url == "https://rss.example/twitter/user/someone"
 
     def test_url_signs_route_with_access_key(self, monkeypatch):
         """用 RSSHub 的 code=md5(路徑+金鑰)：網址被記進日誌也只洩漏單一路由，不洩漏金鑰本身。"""
-        monkeypatch.setattr(rss_monitor, "RSSHUB_INSTANCE", "https://rss.example")
         monkeypatch.setattr(rss_monitor, "RSSHUB_ACCESS_KEY", "secret-key")
         expected_code = hashlib.md5(b"/twitter/user/someone" + b"secret-key").hexdigest()
 
-        url = rss_monitor.twitter_feed_url("someone")
+        url = rss_monitor.twitter_feed_url("someone", "https://rss.example")
 
         assert url == f"https://rss.example/twitter/user/someone?code={expected_code}"
         assert "secret-key" not in url
 
     def test_fetches_the_signed_url(self, monkeypatch):
         monkeypatch.setattr(rss_monitor, "RSSHUB_ACCESS_KEY", "secret-key")
+        monkeypatch.setattr(rss_monitor, "RSSHUB_INSTANCES", ("https://primary.example",))
         requested = []
         monkeypatch.setattr(
             rss_monitor, "fetch_feed", lambda url: requested.append(url) or FakeFeed([])
@@ -196,7 +197,8 @@ class TestGetTwitterItems:
 
         get_twitter_items("someone")
 
-        assert requested == [rss_monitor.twitter_feed_url("someone")]
+        assert requested == [rss_monitor.twitter_feed_url("someone", "https://primary.example")]
+
 
     def test_long_titles_truncated(self, monkeypatch):
         monkeypatch.setattr(
@@ -206,3 +208,62 @@ class TestGetTwitterItems:
         items, _ = get_twitter_items("someone")
 
         assert len(items[0].title) == 100
+
+
+class TestTwitterInstanceFallback:
+    PRIMARY = "https://primary.example"
+    FALLBACK = "https://fallback.example"
+
+    @pytest.fixture(autouse=True)
+    def two_instances(self, monkeypatch):
+        monkeypatch.setattr(rss_monitor, "RSSHUB_ACCESS_KEY", "")
+        monkeypatch.setattr(rss_monitor, "RSSHUB_INSTANCES", (self.PRIMARY, self.FALLBACK))
+
+    def _serve(self, monkeypatch, responses):
+        """依網址前綴回傳 feed；記錄實際請求順序。"""
+        requested = []
+
+        def fake_fetch_feed(url):
+            requested.append(url)
+            for prefix, feed in responses.items():
+                if url.startswith(prefix):
+                    return feed
+            raise AssertionError(f"unexpected url {url}")
+
+        monkeypatch.setattr(rss_monitor, "fetch_feed", fake_fetch_feed)
+        return requested
+
+    def test_primary_success_skips_fallback(self, monkeypatch):
+        requested = self._serve(monkeypatch, {self.PRIMARY: FakeFeed([entry()])})
+
+        items, success = get_twitter_items("someone")
+
+        assert success and len(items) == 1
+        assert requested == [f"{self.PRIMARY}/twitter/user/someone"]
+
+    def test_primary_failure_falls_back(self, monkeypatch, capsys):
+        requested = self._serve(
+            monkeypatch, {self.PRIMARY: None, self.FALLBACK: FakeFeed([entry()])}
+        )
+
+        items, success = get_twitter_items("someone")
+
+        assert success and len(items) == 1
+        assert requested == [
+            f"{self.PRIMARY}/twitter/user/someone",
+            f"{self.FALLBACK}/twitter/user/someone",
+        ]
+        assert "fallback.example" in capsys.readouterr().out
+
+    def test_empty_primary_feed_is_success_not_fallback(self, monkeypatch):
+        """沒有新推文是正常狀況，不該因此去吵備援。"""
+        requested = self._serve(monkeypatch, {self.PRIMARY: FakeFeed([])})
+
+        assert get_twitter_items("someone") == ([], True)
+        assert len(requested) == 1
+
+    def test_all_instances_failing_reports_unsuccessful(self, monkeypatch):
+        requested = self._serve(monkeypatch, {self.PRIMARY: None, self.FALLBACK: None})
+
+        assert get_twitter_items("someone") == ([], False)
+        assert len(requested) == 2

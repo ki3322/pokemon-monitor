@@ -6,7 +6,7 @@ from typing import Dict, List, Optional, Tuple
 
 import feedparser
 
-from config import RSSHUB_ACCESS_KEY, RSSHUB_INSTANCE
+from config import RSSHUB_ACCESS_KEY, RSSHUB_INSTANCES
 from src.http_client import fetch
 from src.models import FeedItem, generate_item_id, truncate_title
 
@@ -16,13 +16,13 @@ MAX_AGE_HOURS = 24
 # Twitter 推文的時間範圍。必須明顯大於 cron 間隔：GitHub 排程工作
 # 常被延遲 10~30 分鐘，視窗太窄時一次延遲或連續兩次失敗就會永久漏掉推文。
 # 重複發送已由 seen_items 擋掉，這個視窗只是用來避免初次抓取灌爆通知。
-# RSSHub 跑在 Mac 上（X 會擋 GitHub Actions 的 IP），睡眠或關機期間抓不到；
-# 48 小時讓過夜、週末短暫關機後醒來仍能補抓，只是晚到而不是漏掉。
+# 主要實例（Cloudflare Workers）與備援（Mac）若同時失效一段時間，
+# 48 小時讓恢復後仍能補抓，只是晚到而不是漏掉。
 TWITTER_MAX_AGE_HOURS = 48
 
 # 每個來源每輪最多處理的筆數
 MAX_ENTRIES_PER_FEED = 10
-# 推文另外放寬：Mac 離線一段時間後，單一帳號累積的推文可能超過 10 則。
+# 推文另外放寬：RSSHub 中斷一段時間後，單一帳號累積的推文可能超過 10 則。
 TWITTER_MAX_ENTRIES = 20
 
 
@@ -98,22 +98,33 @@ def get_rss_items(source: Dict) -> Tuple[List[FeedItem], bool]:
     return items, True
 
 
-def twitter_feed_url(username: str) -> str:
+def twitter_feed_url(username: str, instance: str) -> str:
     """RSSHub 的推文 feed 網址；有設定 ACCESS_KEY 時附上該路由專用的 code。"""
     path = f"/twitter/user/{username}"
     if not RSSHUB_ACCESS_KEY:
-        return f"{RSSHUB_INSTANCE}{path}"
+        return f"{instance}{path}"
     code = hashlib.md5((path + RSSHUB_ACCESS_KEY).encode("utf-8")).hexdigest()
-    return f"{RSSHUB_INSTANCE}{path}?code={code}"
+    return f"{instance}{path}?code={code}"
+
+
+def _fetch_twitter_feed(username: str) -> Optional[feedparser.FeedParserDict]:
+    """依序嘗試各 RSSHub 實例，回傳第一個成功的 feed；全部失敗回傳 None。"""
+    for index, instance in enumerate(RSSHUB_INSTANCES):
+        if index > 0:
+            print(f"    [Info] @{username} 改用備援 RSSHub：{instance}")
+        feed = fetch_feed(twitter_feed_url(username, instance))
+        if feed is not None:
+            return feed
+    return None
 
 
 def get_twitter_items(username: str) -> Tuple[List[FeedItem], bool]:
-    """透過 RSSHub 取得 Twitter/X 帳號的推文。
+    """透過 RSSHub 取得 Twitter/X 帳號的推文（主要實例失敗時改用備援）。
 
     Returns:
-        (items, success) - success 表示是否成功連接並解析。
+        (items, success) - success 表示是否有任一實例成功連接並解析。
     """
-    feed = fetch_feed(twitter_feed_url(username))
+    feed = _fetch_twitter_feed(username)
     if feed is None:
         return [], False
 

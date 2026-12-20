@@ -42,20 +42,60 @@
    - `TELEGRAM_BOT_TOKEN`: 你的 Bot Token
    - `TELEGRAM_CHAT_ID`: 你的 Chat ID
 
-Twitter 監控用的 RSSHub 跑在本機 Mac 上（見 [Twitter 監控（本機 RSSHub）](#twitter-監控本機-rsshub)），
+Twitter 監控用的 RSSHub 主要跑在 Cloudflare Workers、Mac 當備援（見 [Twitter 監控（Workers ＋ 本機備援）](#twitter-監控workers--本機備援)），
 需要 secret `RSSHUB_ACCESS_KEY`，由該節的設定腳本自動寫入。
 
-（選填）在同一頁的 **Variables** 分頁可設定 `RSSHUB_INSTANCE`，改用其他 RSSHub 實例。
+（選填）在同一頁的 **Variables** 分頁可設定 `RSSHUB_INSTANCE`（主要）與
+`RSSHUB_FALLBACK_INSTANCE`（備援），改用其他 RSSHub 實例。
 
-### Twitter 監控（本機 RSSHub）
+### Twitter 監控（Workers ＋ 本機備援）
 
-X 會擋 GitHub Actions 機器的 IP（一律 403），所以 RSSHub 跑在家裡的 Mac 上，
-再經 Cloudflare Tunnel 以 `https://rsshub.pokemonhubs.com` 對外，GitHub Actions 從這裡抓推文。
-**Mac 睡眠或關機時 Twitter 來源會抓不到**，達門檻時會發 Telegram 警告，其他來源不受影響。
-醒來後會補抓最近 48 小時內的推文（每個帳號最多 20 則，見 `src/monitors/rss_monitor.py`
-的 `TWITTER_MAX_AGE_HOURS`、`TWITTER_MAX_ENTRIES`），所以離線不超過 48 小時只是晚到、不會漏掉。
+X 會擋 GitHub Actions 機器的 IP（一律 403），所以 GitHub Actions 不能自己跑 RSSHub。
+監控程式依序嘗試兩個 RSSHub 實例，第一個成功就不再問下一個：
 
-（選填）插電時不讓 Mac 自動睡眠，可減少中斷（闔上蓋子仍會睡）：
+1. **主要**：Cloudflare Workers 上只含 Twitter 路由的精簡版 RSSHub，
+   `https://rsshub-twitter.liukit2006.workers.dev`。X 不擋 Workers 的 IP，也不受 Mac 睡眠影響。
+2. **備援**：家裡 Mac 上的完整 RSSHub，經 Cloudflare Tunnel 以 `https://rsshub.pokemonhubs.com` 對外。
+
+兩個都失敗時才算抓取失敗，達門檻會發 Telegram 警告。恢復後會補抓最近 48 小時內的推文
+（每個帳號最多 20 則，見 `src/monitors/rss_monitor.py` 的 `TWITTER_MAX_AGE_HOURS`、
+`TWITTER_MAX_ENTRIES`），所以中斷不超過 48 小時只是晚到、不會漏掉。
+
+#### Workers（主要）
+
+Workers 免費方案的程式上限是壓縮後 3 MB，完整 RSSHub 約 9.7 MB，所以用的是精簡分支：
+
+| 項目 | 內容 |
+| --- | --- |
+| 原始碼 | `~/rsshub-worker`（`~/rsshub` 的 git worktree，分支 `twitter-only-worker`） |
+| 精簡方式 | 只留 `lib/routes/twitter`；瀏覽器、全文擷取、JS 解析器、繁簡轉換改成空殼（`lib/utils/*.worker.ts`、`lib/shims/simplecc-wasm.ts`） |
+| 部署設定 | `wrangler.twitter.toml`（Worker 名稱 `rsshub-twitter`，不綁 KV：免費方案每天只能寫 1,000 次） |
+| 存取金鑰 | Worker secret `ACCESS_KEY`，與 Mac、GitHub 用同一把 |
+
+設定或更換 Worker 的存取金鑰（從 Keychain 直接傳給 wrangler，不會顯示在畫面上）：
+
+```bash
+security find-generic-password -a "$USER" -s pokemon-monitor-rsshub-access-key -w | (cd ~/rsshub-worker && node_modules/.bin/wrangler secret put ACCESS_KEY -c wrangler.twitter.toml)
+```
+
+更新並重新部署（X 改版導致抓不到時）。官方新增的路由會在合併時一起進來，
+要再刪掉，只留 `twitter`，否則程式會超過 3 MB：
+
+```bash
+cd ~/rsshub && git pull
+```
+
+```bash
+cd ~/rsshub-worker && git merge master && find lib/routes -mindepth 1 -maxdepth 1 -type d ! -name twitter -exec git rm -rq {} + && git commit -m "chore: keep only the twitter route"
+```
+
+```bash
+cd ~/rsshub-worker && pnpm install && pnpm worker-build && node_modules/.bin/wrangler deploy -c wrangler.twitter.toml
+```
+
+#### Mac（備援）
+
+（選填）插電時不讓 Mac 自動睡眠，可讓備援更常在線（闔上蓋子仍會睡）：
 
 ```bash
 sudo pmset -c sleep 0
@@ -74,7 +114,7 @@ sudo pmset -c sleep 0
 RSSHub 只綁 127.0.0.1，且一定要帶存取金鑰：監控程式送的是 RSSHub 的 `code=md5(路徑+金鑰)`，
 網址被記進日誌也不會洩漏金鑰本身。
 
-重新設定憑證（會換一把新的存取金鑰，兩邊一起換）：
+重新設定憑證（會換一把新的存取金鑰，Mac 與 GitHub 一起換；之後記得用上面的指令同步到 Worker）：
 
 ```bash
 scripts/setup_rsshub_keys.sh
@@ -504,7 +544,7 @@ launchctl unload ~/Library/LaunchAgents/com.pokemon-monitor.cleanup.plist
 
 ## 注意事項
 
-- Twitter 監控透過 RSSHub 實例，可能偶爾不穩定
+- Twitter 監控透過 RSSHub（Workers 為主、Mac 備援）；X 改版或開始擋 Cloudflare 的 IP 時需要更新或調整
 - 網頁爬蟲可能因網站改版而需要調整；大量來源同時失敗時會收到 Telegram 警告
 - 公開 repo 使用 GitHub 標準 runner 不計分鐘數；改成私人 repo 的話，免費帳號每月有 2000 分鐘限制，每 30 分鐘一次約會用掉 1500 分鐘
 - `state.json` 的格式版本變更時（`src/state.py` 的 `STATE_VERSION`）會捨棄舊記錄並重新初始化一次

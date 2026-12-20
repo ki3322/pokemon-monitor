@@ -48,9 +48,10 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          # Twitter/X 走本機 Mac 上的 RSSHub（經 Cloudflare Tunnel）：X 會擋 Actions 的 IP。
-          # 預設網址在 config.py；要改用其他實例時設定 repo 變數 RSSHUB_INSTANCE
+          # Twitter/X 走 Cloudflare Workers 上的 RSSHub，失敗時改用 Mac 上的（經 Cloudflare Tunnel）：
+          # X 會擋 Actions 的 IP。預設網址在 config.py；要換實例時設定 repo 變數
           RSSHUB_INSTANCE: ${{ vars.RSSHUB_INSTANCE }}
+          RSSHUB_FALLBACK_INSTANCE: ${{ vars.RSSHUB_FALLBACK_INSTANCE }}
           RSSHUB_ACCESS_KEY: ${{ secrets.RSSHUB_ACCESS_KEY }}
           # Notion 為選填：未設定時自動略過同步，不影響 Telegram 通知
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
