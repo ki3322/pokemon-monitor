@@ -3,7 +3,6 @@
   "delivered": {
     "telegram": {
       "Pokemon GO Hub": [
-        "78e4a8e876b3a031",
         "6b60a82ee8062271",
         "d051f3fdeedbe957",
         "5bfed7c9630b461d",
@@ -102,10 +101,10 @@
         "761acd4a0403f68d",
         "5fd90f740a3c3c71",
         "d39711eeddac389c",
-        "8e67169311bb1a28"
+        "8e67169311bb1a28",
+        "e182b2d96ac281d7"
       ],
       "Serebii.net": [
-        "8594a1796667dc18",
         "5a463fd59be460a8",
         "4533321544166b29",
         "da4fe7dbf9209428",
@@ -204,7 +203,8 @@
         "22b98af04069bf56",
         "78341dd50d62fd85",
         "e7556c8c7bd4be45",
-        "ca366d698a07d6a0"
+        "ca366d698a07d6a0",
+        "eaad9f7cb8e7df8c"
       ],
       "Pokemon Information": [
         "8fc69ddb8a27d606",
@@ -1114,7 +1114,6 @@
     },
     "notion": {
       "Pokemon GO Hub": [
-        "78e4a8e876b3a031",
         "6b60a82ee8062271",
         "d051f3fdeedbe957",
         "5bfed7c9630b461d",
@@ -1213,10 +1212,10 @@
         "761acd4a0403f68d",
         "5fd90f740a3c3c71",
         "d39711eeddac389c",
-        "8e67169311bb1a28"
+        "8e67169311bb1a28",
+        "e182b2d96ac281d7"
       ],
       "Serebii.net": [
-        "8594a1796667dc18",
         "5a463fd59be460a8",
         "4533321544166b29",
         "da4fe7dbf9209428",
@@ -1315,7 +1314,8 @@
         "22b98af04069bf56",
         "78341dd50d62fd85",
         "e7556c8c7bd4be45",
-        "ca366d698a07d6a0"
+        "ca366d698a07d6a0",
+        "eaad9f7cb8e7df8c"
       ],
       "Pokemon Information": [
         "8fc69ddb8a27d606",
@@ -2225,6 +2225,6 @@
     }
   },
   "alerts": {
-    "twitter_failure": "2026-12-19T20:03:29.468809+00:00"
+    "twitter_failure": "2026-12-20T08:27:55.719653+00:00"
   }
 }
