@@ -42,7 +42,14 @@
    - `TELEGRAM_BOT_TOKEN`: 你的 Bot Token
    - `TELEGRAM_CHAT_ID`: 你的 Chat ID
 
-（選填）在同一頁的 **Variables** 分頁可設定 `RSSHUB_INSTANCE` 來改用其他 RSSHub 實例。
+Twitter 監控用的 RSSHub 會在每輪 workflow 裡以容器啟動，不需要另外部署。它要登入 X 才抓得到推文，
+請再新增 secret：
+
+- `TWITTER_AUTH_TOKEN`: 登入 x.com 後，瀏覽器 Cookie 裡 `auth_token` 的值（多個帳號用逗號分隔）
+
+沒設定或 Cookie 過期時，Twitter 來源會抓取失敗並發出 Telegram 警告，其他來源不受影響。
+
+（選填）在同一頁的 **Variables** 分頁可設定 `RSSHUB_INSTANCE`，改用外部的 RSSHub 實例。
 
 （選填）標題翻譯用 MyMemory（Google 會擋 GitHub Actions 的機器，只當備援）。匿名每日只有 5,000 字，新增 secret `MYMEMORY_EMAIL`（任一個你收得到信的 email）可提高到 50,000 字。
 

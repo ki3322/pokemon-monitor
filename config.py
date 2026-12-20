@@ -14,8 +14,10 @@ QUIET_HOURS_END = 8
 # 必須用 or 而不是 os.environ.get 的預設值：GitHub Actions 在
 # ${{ vars.RSSHUB_INSTANCE }} 未定義時仍會把環境變數設成「空字串」，
 # 空字串不是 None，預設值永遠不會生效，網址就變成 /twitter/user/xxx 而無 scheme。
+# 預設是 monitor.yml 裡隨 job 啟動的 RSSHub 容器。
+DEFAULT_RSSHUB_INSTANCE = "http://localhost:1200"
 RSSHUB_INSTANCE = (
-    os.environ.get("RSSHUB_INSTANCE", "").strip() or "https://pokemonhubs.zeabur.app"
+    os.environ.get("RSSHUB_INSTANCE", "").strip() or DEFAULT_RSSHUB_INSTANCE
 ).rstrip("/")
 
 # Notion 設定 (選填；未設定時自動略過 Notion 同步)

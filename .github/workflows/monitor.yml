@@ -22,6 +22,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
+    # Twitter/X 監控用的 RSSHub，每輪隨 job 啟動、結束後丟棄，不必另外養一台主機。
+    # 只用 memory 快取：每輪都是新容器，Redis 留不住任何東西。
+    # 用 ghcr.io 而非 Docker Hub，避開匿名拉取的次數限制。
+    services:
+      rsshub:
+        image: ghcr.io/diygod/rsshub:latest
+        ports:
+          - 1200:1200
+        env:
+          NODE_ENV: production
+          CACHE_TYPE: memory
+          # X 的 auth_token Cookie，多個帳號用逗號分隔；ct0 由 RSSHub 自行取得
+          TWITTER_AUTH_TOKEN: ${{ secrets.TWITTER_AUTH_TOKEN }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -43,12 +57,26 @@ jobs:
       - name: Run tests
         run: python -m pytest
 
+      - name: Wait for RSSHub
+        # 等不到也不讓整輪失敗：網頁與 RSS 來源照常監控，
+        # Twitter 抓不到時監控本身會發失效警告。
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS --max-time 5 http://localhost:1200/healthz >/dev/null; then
+              echo "RSSHub 已就緒（第 $attempt 次檢查）"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::warning::RSSHub 90 秒內沒有就緒，本輪 Twitter 來源可能抓取失敗"
+
       - name: Run monitor
         id: monitor
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          RSSHUB_INSTANCE: ${{ vars.RSSHUB_INSTANCE }}
+          # 預設用上面的 RSSHub 容器；要改用外部實例時設定 repo 變數 RSSHUB_INSTANCE
+          RSSHUB_INSTANCE: ${{ vars.RSSHUB_INSTANCE || 'http://localhost:1200' }}
           # Notion 為選填：未設定時自動略過同步，不影響 Telegram 通知
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
