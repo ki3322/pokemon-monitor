@@ -72,7 +72,7 @@ run_claude() {
         >>"$LOG_FILE" 2>&1; then
         log "撰稿完成，稿件狀態為「撰寫中」，請到 Notion 審閱後改成「已完成」"
     else
-        log "ERROR: claude 執行失敗（詳見 $LOG_FILE），下一輪會重試"
+        log "ERROR: claude 執行失敗（詳見 ${LOG_FILE}），下一輪會重試"
     fi
 }
 

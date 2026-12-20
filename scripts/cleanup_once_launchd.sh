@@ -46,7 +46,7 @@ load_credentials() {
     NOTION_DATABASE_ID="$(keychain_read "$KEYCHAIN_DB_SERVICE")"
 
     if [[ -z "$NOTION_TOKEN" || -z "$NOTION_DATABASE_ID" ]]; then
-        log "ERROR: Keychain 讀不到 Notion 憑證（$KEYCHAIN_TOKEN_SERVICE / $KEYCHAIN_DB_SERVICE）"
+        log "ERROR: Keychain 讀不到 Notion 憑證（$KEYCHAIN_TOKEN_SERVICE / ${KEYCHAIN_DB_SERVICE}）"
         return 1
     fi
 

@@ -59,7 +59,7 @@ check_node_version() {
     major="${major%%.*}"
 
     if [[ -z "$major" || "$major" -lt "$MIN_NODE_MAJOR" ]]; then
-        log "ERROR: node 版本過舊（$version，需要 v${MIN_NODE_MAJOR}+），claude 會啟動失敗"
+        log "ERROR: node 版本過舊（${version}，需要 v${MIN_NODE_MAJOR}+），claude 會啟動失敗"
         log "       實際採用的是 $(command -v node)"
         return 1
     fi
@@ -76,7 +76,7 @@ load_credentials() {
     NOTION_DATABASE_ID="$(keychain_read "$KEYCHAIN_DB_SERVICE")"
 
     if [[ -z "$NOTION_TOKEN" || -z "$NOTION_DATABASE_ID" ]]; then
-        log "ERROR: Keychain 讀不到 Notion 憑證（$KEYCHAIN_TOKEN_SERVICE / $KEYCHAIN_DB_SERVICE）"
+        log "ERROR: Keychain 讀不到 Notion 憑證（$KEYCHAIN_TOKEN_SERVICE / ${KEYCHAIN_DB_SERVICE}）"
         log "       請依 README「勾選後自動撰稿」的 Keychain 設定加入項目後重試"
         return 1
     fi
@@ -93,7 +93,7 @@ main() {
     fi
     check_node_version || exit 1
     if [[ ! -x "$PYTHON_BIN" ]]; then
-        log "ERROR: 找不到直譯器 $PYTHON_BIN，請改 PYTHON_BIN 指向有裝 requirements.txt 的 python"
+        log "ERROR: 找不到直譯器 ${PYTHON_BIN}，請改 PYTHON_BIN 指向有裝 requirements.txt 的 python"
         exit 1
     fi
 
