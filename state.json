@@ -3,7 +3,6 @@
   "delivered": {
     "telegram": {
       "Pokemon GO Hub": [
-        "5bfed7c9630b461d",
         "d07b1260dcee5455",
         "8d20706329959bad",
         "b4df4051213aa546",
@@ -102,7 +101,8 @@
         "8e67169311bb1a28",
         "e182b2d96ac281d7",
         "f1e2366571c8d96c",
-        "00c5e0f4029bc915"
+        "00c5e0f4029bc915",
+        "c6210f75bbb03611"
       ],
       "Serebii.net": [
         "4533321544166b29",
@@ -222,7 +222,6 @@
         "6d715de3f1d9a676"
       ],
       "PokeBeach": [
-        "b2d82cadabb9cd5c",
         "88fe8cae6202b843",
         "d81e841cec7678db",
         "4d2120543cd92d73",
@@ -321,7 +320,8 @@
         "cbd718cd6e378973",
         "7990741dccc60987",
         "348c644d4687f19c",
-        "6401484ffd5dde85"
+        "6401484ffd5dde85",
+        "26f3aba9a70fd85c"
       ],
       "玩具人": [
         "9cabe71333debe2b",
@@ -732,10 +732,6 @@
         "73a996e87c1a133e"
       ],
       "twitter_UniteVids": [
-        "834db7fe2fbad160",
-        "e0f040ba04a934fc",
-        "6552f5a70c010ea4",
-        "41298382ee87d80e",
         "a03510380ddae75f",
         "96f87fb76e3d4144",
         "034681e746b586c8",
@@ -831,7 +827,11 @@
         "2ae416f80a442ecd",
         "b4397c1612bb1c05",
         "c1e535f2bbd5a32e",
-        "508a836230d055f7"
+        "508a836230d055f7",
+        "760e683ba38416be",
+        "87b397a16ffe8eb1",
+        "f2eba4f7bb3b22d5",
+        "ed2e37b18c2591a3"
       ],
       "twitter_pokerapidinfo": [
         "a41024e47606d37e",
@@ -1115,7 +1115,6 @@
     },
     "notion": {
       "Pokemon GO Hub": [
-        "5bfed7c9630b461d",
         "d07b1260dcee5455",
         "8d20706329959bad",
         "b4df4051213aa546",
@@ -1214,7 +1213,8 @@
         "8e67169311bb1a28",
         "e182b2d96ac281d7",
         "f1e2366571c8d96c",
-        "00c5e0f4029bc915"
+        "00c5e0f4029bc915",
+        "c6210f75bbb03611"
       ],
       "Serebii.net": [
         "4533321544166b29",
@@ -1334,7 +1334,6 @@
         "6d715de3f1d9a676"
       ],
       "PokeBeach": [
-        "b2d82cadabb9cd5c",
         "88fe8cae6202b843",
         "d81e841cec7678db",
         "4d2120543cd92d73",
@@ -1433,7 +1432,8 @@
         "cbd718cd6e378973",
         "7990741dccc60987",
         "348c644d4687f19c",
-        "6401484ffd5dde85"
+        "6401484ffd5dde85",
+        "26f3aba9a70fd85c"
       ],
       "玩具人": [
         "9cabe71333debe2b",
