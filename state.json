@@ -3,7 +3,6 @@
   "delivered": {
     "telegram": {
       "Pokemon GO Hub": [
-        "86876d69ff77452c",
         "1ec3797ffd5bbd6f",
         "aadd93e8e9af1869",
         "4fc1d16c9893ccad",
@@ -102,7 +101,8 @@
         "7768b5f9c33ccdb5",
         "dca492ba6bee4952",
         "6d8bf589b3285c77",
-        "0b82a16a303a85fd"
+        "0b82a16a303a85fd",
+        "c25ed2cce76a0e3c"
       ],
       "Serebii.net": [
         "9e58aa8aca23b110",
@@ -630,7 +630,6 @@
         "379606e605e99038"
       ],
       "twitter_pokecamatomeru": [
-        "0ffbf975f6a3a530",
         "a9d9d53445d43c8a",
         "96ef5895f5f8e914",
         "7bc858e03c0ead42",
@@ -729,11 +728,10 @@
         "1f87775b85f98105",
         "fad308864ccc26c7",
         "8719cba9386ffe4b",
-        "4aed78d0d0874dc3"
+        "4aed78d0d0874dc3",
+        "4e30b30ba2894ca2"
       ],
       "twitter_UniteVids": [
-        "6a124e9323e8db90",
-        "ebe795bc7e312817",
         "e97abfce67fb9566",
         "717630d9f1bbc26b",
         "5ce4e1e448758855",
@@ -831,7 +829,9 @@
         "05e2f1a4e8010071",
         "26b390948c4abae3",
         "dbc30d056e402247",
-        "fed738adf6741aa1"
+        "fed738adf6741aa1",
+        "070e43b2860490df",
+        "019008ab2ccf5f54"
       ],
       "twitter_pokerapidinfo": [
         "3b0d476020a970c7",
@@ -1117,7 +1117,6 @@
     },
     "notion": {
       "Pokemon GO Hub": [
-        "86876d69ff77452c",
         "1ec3797ffd5bbd6f",
         "aadd93e8e9af1869",
         "4fc1d16c9893ccad",
@@ -1216,7 +1215,8 @@
         "7768b5f9c33ccdb5",
         "dca492ba6bee4952",
         "6d8bf589b3285c77",
-        "0b82a16a303a85fd"
+        "0b82a16a303a85fd",
+        "c25ed2cce76a0e3c"
       ],
       "Serebii.net": [
         "9e58aa8aca23b110",
@@ -1744,7 +1744,6 @@
         "379606e605e99038"
       ],
       "twitter_pokecamatomeru": [
-        "0ffbf975f6a3a530",
         "a9d9d53445d43c8a",
         "96ef5895f5f8e914",
         "7bc858e03c0ead42",
@@ -1843,7 +1842,8 @@
         "1f87775b85f98105",
         "fad308864ccc26c7",
         "8719cba9386ffe4b",
-        "4aed78d0d0874dc3"
+        "4aed78d0d0874dc3",
+        "4e30b30ba2894ca2"
       ],
       "twitter_UniteVids": [
         "7f8ea78da620a825",
