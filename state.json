@@ -528,7 +528,6 @@
         "04a2c9bc397083a1"
       ],
       "twitter_Zabi_pokeka": [
-        "8b7c32dddf586a67",
         "8973ced3cbb3aedb",
         "9706577689fc104d",
         "de3216276433f1b9",
@@ -627,7 +626,8 @@
         "1e585274c47e2de1",
         "e46c6cef506ab039",
         "d57fc382553c07a6",
-        "95d024719164c96c"
+        "95d024719164c96c",
+        "8ff8df3fdf67c12f"
       ],
       "twitter_pokecamatomeru": [
         "0ffbf975f6a3a530",
@@ -834,8 +834,6 @@
         "44c37b246ff6fc9c"
       ],
       "twitter_pokerapidinfo": [
-        "7e99ecea2a1442b9",
-        "3b917cc9229526c0",
         "89df30a0e600e403",
         "3b0d476020a970c7",
         "9f30e2f6cb4bbd3d",
@@ -933,7 +931,9 @@
         "a8023b04d8626d42",
         "38750020f9cece7a",
         "253f6b2625244305",
-        "a6befaf5142c018e"
+        "a6befaf5142c018e",
+        "4514533de59d9654",
+        "b60398b651e49446"
       ],
       "twitter_pokepoke_GW": [
         "056ad37c94d88061",
@@ -1013,7 +1013,6 @@
         "821caa567b9d6591"
       ],
       "twitter_pokemongoappko": [
-        "e79c81504208cdb7",
         "81ed1166f64b9986",
         "fb99e2e3e9a4de8b",
         "c643236ec84eecac",
@@ -1112,7 +1111,8 @@
         "9f89363ea88559a1",
         "2a75a0a374e07c1d",
         "c746045508aab289",
-        "75810af142627162"
+        "75810af142627162",
+        "a73013483d2fb5ec"
       ]
     },
     "notion": {
@@ -1642,7 +1642,6 @@
         "04a2c9bc397083a1"
       ],
       "twitter_Zabi_pokeka": [
-        "8b7c32dddf586a67",
         "8973ced3cbb3aedb",
         "9706577689fc104d",
         "de3216276433f1b9",
@@ -1741,7 +1740,8 @@
         "1e585274c47e2de1",
         "e46c6cef506ab039",
         "d57fc382553c07a6",
-        "95d024719164c96c"
+        "95d024719164c96c",
+        "8ff8df3fdf67c12f"
       ],
       "twitter_pokecamatomeru": [
         "0ffbf975f6a3a530",
@@ -1948,8 +1948,6 @@
         "4d47112695c1b013"
       ],
       "twitter_pokerapidinfo": [
-        "7e99ecea2a1442b9",
-        "3b917cc9229526c0",
         "89df30a0e600e403",
         "3b0d476020a970c7",
         "9f30e2f6cb4bbd3d",
@@ -2047,7 +2045,9 @@
         "a8023b04d8626d42",
         "38750020f9cece7a",
         "253f6b2625244305",
-        "a6befaf5142c018e"
+        "a6befaf5142c018e",
+        "4514533de59d9654",
+        "b60398b651e49446"
       ],
       "twitter_pokepoke_GW": [
         "056ad37c94d88061",
@@ -2127,7 +2127,6 @@
         "821caa567b9d6591"
       ],
       "twitter_pokemongoappko": [
-        "fb99e2e3e9a4de8b",
         "c643236ec84eecac",
         "87a48f27a5d5e939",
         "03c90c915349d21b",
@@ -2226,7 +2225,8 @@
         "9f89363ea88559a1",
         "2a75a0a374e07c1d",
         "c746045508aab289",
-        "75810af142627162"
+        "75810af142627162",
+        "a73013483d2fb5ec"
       ]
     }
   },
