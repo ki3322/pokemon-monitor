@@ -3,7 +3,6 @@
   "delivered": {
     "telegram": {
       "Pokemon GO Hub": [
-        "4fc1d16c9893ccad",
         "0dc68263e3654b9b",
         "a427e3dd0245f3d3",
         "d8bc9e748b3d9237",
@@ -102,7 +101,8 @@
         "0b82a16a303a85fd",
         "c25ed2cce76a0e3c",
         "c57afa4c5b40fbea",
-        "4a3ef94e46aa8e1b"
+        "4a3ef94e46aa8e1b",
+        "d7a1d16b5ccc3dd5"
       ],
       "Serebii.net": [
         "ce8d59f54a430384",
@@ -530,7 +530,6 @@
         "b335eb3d34aa46c0"
       ],
       "twitter_Zabi_pokeka": [
-        "a50ed6d61db92374",
         "04e4531ff0508e88",
         "4406f79d06ed4382",
         "bc087d457eeb6afb",
@@ -629,7 +628,8 @@
         "0afee9109b47bea6",
         "0008289f1241fc83",
         "d184be2be8255210",
-        "8b4cd2edec6b5615"
+        "8b4cd2edec6b5615",
+        "4a414aebcc447840"
       ],
       "twitter_pokecamatomeru": [
         "509a189e42fb168b",
@@ -734,9 +734,6 @@
         "41a5e986b00ab11c"
       ],
       "twitter_UniteVids": [
-        "c1403b40a8510f8f",
-        "1adcb3052424aed2",
-        "a5b167660d950888",
         "38ade5d577cd05b0",
         "98d61aafa72607d7",
         "54e76d7473165806",
@@ -833,7 +830,10 @@
         "625ff273afe9b883",
         "0280da1920093e8b",
         "71ca6f5584529170",
-        "37ef22bdf421c9de"
+        "37ef22bdf421c9de",
+        "1e1f5163fbf3e66a",
+        "a7d9e2d55db46e48",
+        "1874715ce2e06210"
       ],
       "twitter_pokerapidinfo": [
         "f2160b246742c5ad",
@@ -1119,7 +1119,6 @@
     },
     "notion": {
       "Pokemon GO Hub": [
-        "4fc1d16c9893ccad",
         "0dc68263e3654b9b",
         "a427e3dd0245f3d3",
         "d8bc9e748b3d9237",
@@ -1218,7 +1217,8 @@
         "0b82a16a303a85fd",
         "c25ed2cce76a0e3c",
         "c57afa4c5b40fbea",
-        "4a3ef94e46aa8e1b"
+        "4a3ef94e46aa8e1b",
+        "d7a1d16b5ccc3dd5"
       ],
       "Serebii.net": [
         "ce8d59f54a430384",
@@ -1646,7 +1646,6 @@
         "b335eb3d34aa46c0"
       ],
       "twitter_Zabi_pokeka": [
-        "a50ed6d61db92374",
         "04e4531ff0508e88",
         "4406f79d06ed4382",
         "bc087d457eeb6afb",
@@ -1745,7 +1744,8 @@
         "0afee9109b47bea6",
         "0008289f1241fc83",
         "d184be2be8255210",
-        "8b4cd2edec6b5615"
+        "8b4cd2edec6b5615",
+        "4a414aebcc447840"
       ],
       "twitter_pokecamatomeru": [
         "509a189e42fb168b",
