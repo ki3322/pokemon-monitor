@@ -3,7 +3,6 @@
   "delivered": {
     "telegram": {
       "Pokemon GO Hub": [
-        "0f7221110774c7ce",
         "f5a22a82614b1e58",
         "8b8ec5b3d97fe91a",
         "a8d822f4c6a49f68",
@@ -102,7 +101,8 @@
         "ea8b94037694c2d1",
         "6ae70c7547f350db",
         "79f2efbbf115330d",
-        "97463537a43e4c7e"
+        "97463537a43e4c7e",
+        "acb328c5d70d487d"
       ],
       "Serebii.net": [
         "bfa36826ec526fbc",
@@ -428,7 +428,6 @@
         "33903b8ada0b3867"
       ],
       "twitter_PokemonGoApp": [
-        "01407a67ed91bad0",
         "a3305c0c2e63e1ca",
         "abd39bbc9c1ddb1e",
         "789049bc5201a624",
@@ -527,11 +526,10 @@
         "2db1d8b0afcb5b22",
         "04a2c9bc397083a1",
         "8e925de3c3981000",
-        "b335eb3d34aa46c0"
+        "b335eb3d34aa46c0",
+        "465a9d7d57620ca0"
       ],
       "twitter_Zabi_pokeka": [
-        "bc087d457eeb6afb",
-        "3f914092757a3f94",
         "6a308b8feaa6ce59",
         "a3584207ffb1ae83",
         "1788a61302d11849",
@@ -629,10 +627,11 @@
         "8b4cd2edec6b5615",
         "4a414aebcc447840",
         "6b74d62e615141e2",
-        "683157806726e723"
+        "683157806726e723",
+        "867e192510f2f3bd",
+        "eff804d1102d7ede"
       ],
       "twitter_pokecamatomeru": [
-        "463f46500a706e51",
         "4e5a67cc44670670",
         "845d8c97b05d3bb3",
         "b56bd5e2585bdd06",
@@ -731,13 +730,10 @@
         "ae0e0b175dff622b",
         "174c9e1bf21bcdce",
         "fd7c0edf6a9b5836",
-        "1edb9bef60eb820c"
+        "1edb9bef60eb820c",
+        "1ca9c800a89ed62c"
       ],
       "twitter_UniteVids": [
-        "ec69b51e4b7eb9bf",
-        "67c9e1d3fd00ad15",
-        "6424fdab67f95e41",
-        "03411d539357aedd",
         "466797c7fe078ff7",
         "8df456a1a976f34c",
         "6d69add50e5d6ed6",
@@ -833,7 +829,11 @@
         "ebeebbb994a0a542",
         "9192031942e6cfd9",
         "0fb2ee4ad142fd21",
-        "f679000bdca8b773"
+        "f679000bdca8b773",
+        "614511279235674e",
+        "b807f6f3209a7a8c",
+        "abbf0c480b554c56",
+        "c691396c40790bf9"
       ],
       "twitter_pokerapidinfo": [
         "b1e3917082271910",
@@ -1121,7 +1121,6 @@
     },
     "notion": {
       "Pokemon GO Hub": [
-        "0f7221110774c7ce",
         "f5a22a82614b1e58",
         "8b8ec5b3d97fe91a",
         "a8d822f4c6a49f68",
@@ -1220,7 +1219,8 @@
         "ea8b94037694c2d1",
         "6ae70c7547f350db",
         "79f2efbbf115330d",
-        "97463537a43e4c7e"
+        "97463537a43e4c7e",
+        "acb328c5d70d487d"
       ],
       "Serebii.net": [
         "bfa36826ec526fbc",
@@ -1546,7 +1546,6 @@
         "33903b8ada0b3867"
       ],
       "twitter_PokemonGoApp": [
-        "8729768ef161de44",
         "9345d8ea8f3922a7",
         "07ebd8b743c9c4df",
         "dc732b0d6c83e405",
@@ -1645,11 +1644,10 @@
         "2db1d8b0afcb5b22",
         "04a2c9bc397083a1",
         "8e925de3c3981000",
-        "b335eb3d34aa46c0"
+        "b335eb3d34aa46c0",
+        "465a9d7d57620ca0"
       ],
       "twitter_Zabi_pokeka": [
-        "bc087d457eeb6afb",
-        "3f914092757a3f94",
         "6a308b8feaa6ce59",
         "a3584207ffb1ae83",
         "1788a61302d11849",
@@ -1747,10 +1745,11 @@
         "8b4cd2edec6b5615",
         "4a414aebcc447840",
         "6b74d62e615141e2",
-        "683157806726e723"
+        "683157806726e723",
+        "867e192510f2f3bd",
+        "eff804d1102d7ede"
       ],
       "twitter_pokecamatomeru": [
-        "463f46500a706e51",
         "4e5a67cc44670670",
         "845d8c97b05d3bb3",
         "b56bd5e2585bdd06",
@@ -1849,7 +1848,8 @@
         "ae0e0b175dff622b",
         "174c9e1bf21bcdce",
         "fd7c0edf6a9b5836",
-        "1edb9bef60eb820c"
+        "1edb9bef60eb820c",
+        "1ca9c800a89ed62c"
       ],
       "twitter_UniteVids": [
         "7f8ea78da620a825",
