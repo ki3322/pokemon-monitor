@@ -3,7 +3,6 @@
   "delivered": {
     "telegram": {
       "Pokemon GO Hub": [
-        "f5a22a82614b1e58",
         "8b8ec5b3d97fe91a",
         "a8d822f4c6a49f68",
         "c9aa433f8c22452e",
@@ -102,7 +101,8 @@
         "6ae70c7547f350db",
         "79f2efbbf115330d",
         "97463537a43e4c7e",
-        "acb328c5d70d487d"
+        "acb328c5d70d487d",
+        "07f9cd043e784b55"
       ],
       "Serebii.net": [
         "bfa36826ec526fbc",
@@ -734,10 +734,6 @@
         "1ca9c800a89ed62c"
       ],
       "twitter_UniteVids": [
-        "466797c7fe078ff7",
-        "8df456a1a976f34c",
-        "6d69add50e5d6ed6",
-        "f2919e83096bc0eb",
         "ec10fb38bc37f97d",
         "18932738db1e281f",
         "8bf3280d7a429acf",
@@ -833,7 +829,11 @@
         "614511279235674e",
         "b807f6f3209a7a8c",
         "abbf0c480b554c56",
-        "c691396c40790bf9"
+        "c691396c40790bf9",
+        "8aaf6b1f62a55cd2",
+        "5a4e9d221d49c1b8",
+        "b02fc3ee0c734652",
+        "f384eb7d19862012"
       ],
       "twitter_pokerapidinfo": [
         "b1e3917082271910",
@@ -1017,7 +1017,6 @@
         "dfeb4c9536b0bec7"
       ],
       "twitter_pokemongoappko": [
-        "c643236ec84eecac",
         "87a48f27a5d5e939",
         "03c90c915349d21b",
         "4de729dce6087d4a",
@@ -1116,12 +1115,12 @@
         "75810af142627162",
         "a73013483d2fb5ec",
         "28378a9cad0d58e0",
-        "250c694c6bfad852"
+        "250c694c6bfad852",
+        "e9c2944c8d414c8b"
       ]
     },
     "notion": {
       "Pokemon GO Hub": [
-        "f5a22a82614b1e58",
         "8b8ec5b3d97fe91a",
         "a8d822f4c6a49f68",
         "c9aa433f8c22452e",
@@ -1220,7 +1219,8 @@
         "6ae70c7547f350db",
         "79f2efbbf115330d",
         "97463537a43e4c7e",
-        "acb328c5d70d487d"
+        "acb328c5d70d487d",
+        "07f9cd043e784b55"
       ],
       "Serebii.net": [
         "bfa36826ec526fbc",
@@ -2135,7 +2135,6 @@
         "dfeb4c9536b0bec7"
       ],
       "twitter_pokemongoappko": [
-        "03c90c915349d21b",
         "4de729dce6087d4a",
         "445e4e3e7df5fa8a",
         "613a528d5a1fb7e9",
@@ -2234,7 +2233,8 @@
         "75810af142627162",
         "a73013483d2fb5ec",
         "28378a9cad0d58e0",
-        "250c694c6bfad852"
+        "250c694c6bfad852",
+        "e9c2944c8d414c8b"
       ]
     }
   },
